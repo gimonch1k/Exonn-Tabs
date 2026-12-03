@@ -1,0 +1,18 @@
+:root {
+  /* Colors */
+  --color-white-100: #f1f5f8;
+  --color-white: #fff;
+
+  /* Borders */
+  --border-shadow: 1px solid rgba(174, 182, 206, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}

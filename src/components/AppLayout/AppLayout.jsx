@@ -6,12 +6,14 @@ import styles from "./AppLayout.module.css";
 
 export default function AppLayout() {
   return (
-    <div>
+    <div className={styles.app}>
       <Header />
 
-      <main>
-        <Outlet />
-      </main>
+      <div className={styles.wrapper}>
+        <main className={styles.main}>
+          <Outlet />
+        </main>
+      </div>
     </div>
   );
 }
