@@ -1,9 +1,32 @@
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, redirect, RouterProvider } from "react-router";
+
+import AppLayout from "./components/AppLayout/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import Banking from "./pages/Banking";
+import Telefonie from "./pages/Telefonie";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Hello, World!</div>,
+    loader: () => redirect("dashboard"),
+  },
+  {
+    path: "/",
+    Component: AppLayout,
+    children: [
+      {
+        path: "dashboard",
+        Component: Dashboard,
+      },
+      {
+        path: "banking",
+        Component: Banking,
+      },
+      {
+        path: "telefonie",
+        Component: Telefonie,
+      },
+    ],
   },
 ]);
 
