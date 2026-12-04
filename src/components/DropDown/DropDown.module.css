@@ -3,4 +3,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color: var(--color-white);
+  transition: background-color var(--transition);
+}
+
+.dropDown:hover {
+  background-color: var(--color-white-100);
 }
