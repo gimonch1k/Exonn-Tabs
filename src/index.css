@@ -1,5 +1,6 @@
 :root {
   /* Colors */
+  --color-white-200: #7f858d;
   --color-white-100: #f1f5f8;
   --color-white: #fff;
 
@@ -20,4 +21,5 @@ body {
 .btn {
   background-color: transparent;
   border: none;
+  cursor: pointer;
 }
