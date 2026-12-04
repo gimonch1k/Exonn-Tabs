@@ -3,13 +3,3 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
 }
-
-.tabs {
-  display: flex;
-  overflow: hidden;
-}
-
-.tab {
-  list-style-type: none;
-  padding: 16px 20px;
-}
