@@ -1,4 +1,5 @@
 .tabs {
   display: flex;
   overflow: hidden;
+  min-width: 0;
 }

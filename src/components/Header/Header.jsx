@@ -1,3 +1,4 @@
+import DropDown from "../DropDown/DropDown";
 import PinnedTabs from "../PinnedTabs/PinnedTabs";
 import Tabs from "../Tabs/Tabs";
 
@@ -10,7 +11,7 @@ export default function Header() {
 
       <Tabs />
 
-      <div>DropDown</div>
+      <DropDown />
     </header>
   );
 }
