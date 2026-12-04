@@ -18,10 +18,20 @@
   color: var(--color-white-300);
   background-color: var(--color-white);
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+  border-top: 2px solid transparent;
+  border-radius: 1px 1px 0 0;
 }
 
 .link:hover {
   background-color: var(--color-white-100);
+  color: var(--color-black);
+}
+
+.link:global(.active) {
+  background-color: var(--color-white-200);
+  border-top-color: var(--color-blue);
   color: var(--color-black);
 }
