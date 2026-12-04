@@ -1,4 +1,7 @@
 .tab {
   list-style-type: none;
   padding: 16px 20px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 115%;
 }
