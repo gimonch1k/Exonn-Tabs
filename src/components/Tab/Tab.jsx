@@ -7,7 +7,7 @@ export default function Tab({ tab }) {
   return (
     <li className={styles.tab}>
       <NavLink to={tab.url} className={styles.link}>
-        <Icon />
+        <Icon className={styles.icon} />
         <div>{tab.title}</div>
       </NavLink>
     </li>

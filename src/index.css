@@ -1,8 +1,11 @@
 :root {
   /* Colors */
-  --color-white-200: #7f858d;
-  --color-white-100: #f1f5f8;
+  --color-white-300: #7f858d;
+  --color-white-200: #f1f5f8;
+  --color-white-100: #f4f7f9;
   --color-white: #fff;
+
+  --color-black: #343434;
 
   /* Borders */
   --border-shadow: 1px solid rgba(174, 182, 206, 0.2);

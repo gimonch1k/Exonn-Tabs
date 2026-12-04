@@ -2,15 +2,26 @@
   list-style-type: none;
 }
 
+.icon {
+  display: inline;
+}
+
 .link {
   display: flex;
   align-items: center;
   column-gap: 10px;
   padding: 16px 20px;
+  text-decoration: none;
   font-weight: 500;
   font-size: 14px;
   line-height: 115%;
-  text-decoration: none;
-  color: var(--color-white-200);
+  color: var(--color-white-300);
+  background-color: var(--color-white);
   cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.link:hover {
+  background-color: var(--color-white-100);
+  color: var(--color-black);
 }
