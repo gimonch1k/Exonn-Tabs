@@ -2,7 +2,7 @@ import styles from "./PinnedTabs.module.css";
 
 export default function PinnedTabs() {
   return (
-    <div className={styles.pinnedTabs}>
+    <button className={`btn ${styles.pinnedTabs}`}>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g clipPath="url(#clip0_1_307)">
           <path
@@ -16,6 +16,6 @@ export default function PinnedTabs() {
           </clipPath>
         </defs>
       </svg>
-    </div>
+    </button>
   );
 }
