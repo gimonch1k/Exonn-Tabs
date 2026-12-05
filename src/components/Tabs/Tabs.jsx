@@ -18,7 +18,6 @@ export default function Tabs({ tabsRef }) {
 
           <Menus.Content name={tab.id.toString()}>
             <Menus.Item>{tab.title}</Menus.Item>
-            <Menus.Item>MAAAN</Menus.Item>
           </Menus.Content>
         </Fragment>
       ))}

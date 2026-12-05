@@ -2,6 +2,7 @@ import { cloneElement, createContext, useContext, useState } from "react";
 
 import styles from "./Menus.module.css";
 import { createPortal } from "react-dom";
+import { useOutsideClick } from "../../hooks/useOutsideClick";
 
 const MenusContext = createContext();
 
@@ -29,10 +30,16 @@ function Trigger({ children, name }) {
 
 function Content({ children, name }) {
   const { isOpenName, close } = useContext(MenusContext);
+  const ref = useOutsideClick(close);
 
   if (name !== isOpenName) return;
 
-  return createPortal(<ul className={styles.content}>{children}</ul>, document.body);
+  return createPortal(
+    <ul ref={ref} className={styles.content}>
+      {children}
+    </ul>,
+    document.body,
+  );
 }
 
 function Item({ children }) {
