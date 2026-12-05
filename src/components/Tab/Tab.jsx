@@ -1,12 +1,12 @@
 import { NavLink } from "react-router";
 import styles from "./Tab.module.css";
 
-export default function Tab({ tab }) {
+export default function Tab({ tab, onContextMenu }) {
   const Icon = tab.icon;
 
   return (
     <li className={styles.tab}>
-      <NavLink to={tab.url} className={styles.link}>
+      <NavLink to={tab.url} className={styles.link} onContextMenu={(e) => onContextMenu(e)}>
         <Icon className={styles.icon} />
         <div>{tab.title}</div>
       </NavLink>

@@ -5,6 +5,7 @@ import PinnedTabs from "../PinnedTabs/PinnedTabs";
 import Tabs from "../Tabs/Tabs";
 
 import styles from "./Header.module.css";
+import Menus from "../Menus/Menus";
 
 export default function Header() {
   const tabsRef = useRef(null);
@@ -45,16 +46,16 @@ export default function Header() {
     scrollBarRef.current.scrollLeft = tabsRef.current.scrollLeft;
   }, [overflow]);
 
-  console.log("render");
-
   return (
     <>
       <header className={styles.header}>
-        <PinnedTabs />
+        <Menus>
+          <PinnedTabs />
 
-        <Tabs tabsRef={tabsRef} />
+          <Tabs tabsRef={tabsRef} />
 
-        <DropDown />
+          <DropDown />
+        </Menus>
       </header>
 
       <div
