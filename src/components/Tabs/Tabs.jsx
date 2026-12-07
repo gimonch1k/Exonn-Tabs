@@ -3,11 +3,13 @@ import { Fragment } from "react";
 import Tab from "../Tab/Tab";
 import Menus from "../Menus/Menus";
 
-import { tabs } from "../../data/tabs";
-
 import styles from "./Tabs.module.css";
 
+import { useTabs } from "../../contexts/TabsContext";
+
 export default function Tabs({ tabsRef }) {
+  const { tabs } = useTabs();
+
   return (
     <ul ref={tabsRef} className={styles.tabs}>
       {tabs.map((tab) => (
