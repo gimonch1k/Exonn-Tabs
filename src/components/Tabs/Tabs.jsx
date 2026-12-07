@@ -8,7 +8,7 @@ import styles from "./Tabs.module.css";
 import { useTabs } from "../../contexts/TabsContext";
 
 export default function Tabs({ tabsRef }) {
-  const { tabs } = useTabs();
+  const { tabs, dispatch } = useTabs();
 
   return (
     <ul ref={tabsRef} className={styles.tabs}>
@@ -20,7 +20,7 @@ export default function Tabs({ tabsRef }) {
 
           <Menus.Content name={tab.id.toString()}>
             <Menus.Item>
-              <button className={`btn ${styles.btn}`}>
+              <button className={`btn ${styles.btn}`} onClick={() => dispatch({ type: "tabs/pin", payload: tab.id })}>
                 <svg
                   className={styles.icon}
                   width="16"

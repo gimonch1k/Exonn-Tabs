@@ -47,7 +47,12 @@ function Content({ children, name }) {
   if (name !== isOpenName) return;
 
   return createPortal(
-    <ul ref={ref} className={styles.content} style={{ top: `${position.y}px`, left: `${position.x}px` }}>
+    <ul
+      ref={ref}
+      className={styles.content}
+      style={{ top: `${position.y}px`, left: `${position.x}px` }}
+      onClick={close}
+    >
       {children}
     </ul>,
     document.body,
