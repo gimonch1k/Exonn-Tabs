@@ -1,7 +1,5 @@
 .content {
   position: fixed;
-  top: 100px;
-  left: 100px;
   background-color: var(--color-white);
   border: 1px solid var(--color-blue-100);
   box-shadow: var(--box-shadow);
@@ -11,8 +9,4 @@
 
 .item {
   list-style-type: none;
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 165%;
-  color: var(--color-white-300);
 }

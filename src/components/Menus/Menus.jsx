@@ -8,34 +8,46 @@ const MenusContext = createContext();
 
 export default function Menus({ children }) {
   const [isOpenName, setIsOpenName] = useState("");
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  console.log(position);
 
   const close = () => setIsOpenName("");
   const open = (newOpenName) => setIsOpenName(newOpenName);
 
-  return <MenusContext.Provider value={{ isOpenName, close, open }}>{children}</MenusContext.Provider>;
+  return (
+    <MenusContext.Provider value={{ isOpenName, close, open, position, setPosition }}>{children}</MenusContext.Provider>
+  );
 }
 
 function Trigger({ children, name }) {
-  const { isOpenName, open, close } = useContext(MenusContext);
+  const { isOpenName, open, close, position, setPosition } = useContext(MenusContext);
 
   const handleOpenMenu = (e) => {
     e.preventDefault();
-    isOpenName === "" || isOpenName !== name ? open(name) : close();
-  };
 
-  console.log(name);
+    const currentX = e.clientX;
+    const currentY = e.clientY;
+    const positionIsChanged = position.x !== currentX || position.y !== currentY;
+
+    isOpenName === "" || isOpenName !== name || positionIsChanged ? open(name) : close();
+
+    setPosition({
+      x: currentX,
+      y: currentY,
+    });
+  };
 
   return cloneElement(children, { onContextMenu: handleOpenMenu });
 }
 
 function Content({ children, name }) {
-  const { isOpenName, close } = useContext(MenusContext);
+  const { isOpenName, close, position } = useContext(MenusContext);
   const ref = useOutsideClick(close);
 
   if (name !== isOpenName) return;
 
   return createPortal(
-    <ul ref={ref} className={styles.content}>
+    <ul ref={ref} className={styles.content} style={{ top: `${position.y}px`, left: `${position.x}px` }}>
       {children}
     </ul>,
     document.body,
