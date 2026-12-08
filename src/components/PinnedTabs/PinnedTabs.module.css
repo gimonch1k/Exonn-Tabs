@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   background-color: var(--color-white);
+  color: var(--color-white-300);
   transition: background-color var(--transition);
   border-top: 2px solid transparent;
   border-radius: 1px 1px 0 0;
@@ -11,4 +12,5 @@
 
 .pinnedTabs:hover {
   background-color: var(--color-white-100);
+  color: var(--color-black);
 }
