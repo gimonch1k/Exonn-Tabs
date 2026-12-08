@@ -1,0 +1,27 @@
+.btn {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  padding: 0 15px;
+}
+
+.btn:hover {
+  background-color: var(--color-white-100);
+}
+
+.icon {
+  color: var(--color-white-300);
+}
+
+.text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 165%;
+  color: var(--color-white-300);
+}
+
+.pinned svg,
+.pinned .text {
+  color: var(--color-black);
+}
