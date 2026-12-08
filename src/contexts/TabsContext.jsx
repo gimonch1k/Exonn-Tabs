@@ -10,12 +10,16 @@ const initialState = {
 const reducer = (state, action) => {
   switch (action.type) {
     case "tabs/pin": {
-      const tabsPin = state.tabs.map((tab) => (tab.id === action.payload ? { ...tab, pinned: true } : tab)).slice();
-      const sortedTabsByPin = tabsPin.sort((a, b) => Number(b.pinned) - Number(a.pinned));
+      const tabsPin = state.tabs.map((tab) => (tab.id === action.payload ? { ...tab, pinned: true } : tab));
       return {
         ...state,
-        tabs: sortedTabsByPin,
+        tabs: tabsPin,
       };
+    }
+
+    case "tabs/unpin": {
+      const tabsUnpin = state.tabs.map((tab) => (tab.id === action.payload ? { ...tab, pinned: false } : tab));
+      return { ...state, tabs: tabsUnpin };
     }
 
     default:

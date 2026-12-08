@@ -3,7 +3,7 @@
   background-color: var(--color-white);
   border: 1px solid var(--color-blue-100);
   box-shadow: var(--box-shadow);
-  padding: 10px 15px 11px;
+  padding: 10px 0 11px;
   border-radius: 6px;
 }
 
