@@ -61,7 +61,7 @@ export default function Header() {
       <div
         ref={scrollBarRef}
         className={styles.scrollBar}
-        style={{ backgroundColor: overflow <= 0 ? "var(--color-white-100)" : "var(--color-white)" }}
+        style={{ backgroundColor: overflow <= 0 ? "var(--color-white-200)" : "var(--color-white)" }}
       >
         <div className={styles.scrollBarContent} style={{ width: `calc(100% + ${overflow}px)` }} />
       </div>
