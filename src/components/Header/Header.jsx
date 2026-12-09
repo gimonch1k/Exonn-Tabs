@@ -6,11 +6,14 @@ import Tabs from "../Tabs/Tabs";
 
 import styles from "./Header.module.css";
 import Menus from "../Menus/Menus";
+import useTabsOverflow from "../../hooks/useTabsOverflow";
 
 export default function Header() {
   const tabsRef = useRef(null);
   const scrollBarRef = useRef(null);
   const [overflow, setOverflow] = useState(0);
+
+  const { dropdownTabs } = useTabsOverflow(tabsRef);
 
   useEffect(() => {
     const tabs = tabsRef.current;

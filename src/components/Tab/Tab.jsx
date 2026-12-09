@@ -6,7 +6,7 @@ export default function Tab({ tab, onContextMenu }) {
   const Icon = tab.icon;
 
   return (
-    <li className={styles.tab}>
+    <li className={styles.tab} data-tab-id={tab.id}>
       <NavLink to={tab.url} className={styles.link} onContextMenu={(e) => onContextMenu(e)}>
         <Icon className={styles.icon} />
         <div>{tab.title}</div>
