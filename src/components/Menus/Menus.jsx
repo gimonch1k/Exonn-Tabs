@@ -75,7 +75,7 @@ function Content({ children, name }) {
   return createPortal(
     <ul
       ref={ref}
-      className={styles.content}
+      className={`${styles.content} ${name === "dropdown" && styles.dropdown}`}
       style={{
         top: `${name === "pinnedTabs" ? position.y + 10 : position.y}px`,
         left: `${name === "dropdown" ? position.x - contentWidth : position.x}px`,

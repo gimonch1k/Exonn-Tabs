@@ -7,6 +7,10 @@
   border-radius: 6px;
 }
 
+.content.dropdown {
+  border-radius: 6px 0 0 6px;
+}
+
 .item {
   list-style-type: none;
 }

@@ -4,5 +4,6 @@
   line-height: 115%;
   font-weight: 500;
   cursor: default;
+  white-space: nowrap;
   color: var(--color-black);
 }
