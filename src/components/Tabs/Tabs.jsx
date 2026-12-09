@@ -8,7 +8,7 @@ import { useTabs } from "../../contexts/TabsContext";
 
 import styles from "./Tabs.module.css";
 
-export default function Tabs({ tabsRef, visibleTabs }) {
+export default function Tabs({ tabsRef }) {
   const { tabs, dispatch } = useTabs();
 
   const sortedTabs = [...tabs].sort((a, b) => Number(b.pinned) - Number(a.pinned));

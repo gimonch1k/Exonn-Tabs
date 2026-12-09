@@ -1,5 +1,6 @@
 import Menus from "../Menus/Menus";
 import DropDownLink from "../DropDownLink/DropDownLink";
+import Empty from "../Empty/Empty";
 
 import styles from "./DropDown.module.css";
 
@@ -22,7 +23,7 @@ export default function DropDown({ dropdownTabs }) {
             </Menus.Item>
           ))
         ) : (
-          <p className={styles.empty}>DropDown is empty</p>
+          <Empty>DropDown is empty</Empty>
         )}
       </Menus.Content>
     </>

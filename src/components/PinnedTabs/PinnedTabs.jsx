@@ -4,6 +4,7 @@ import PinnedTabsLink from "../PinnedTabsLink/PinnedTabsLink";
 import { useTabs } from "../../contexts/TabsContext";
 
 import styles from "./PinnedTabs.module.css";
+import Empty from "../Empty/Empty";
 
 export default function PinnedTabs() {
   const { tabs } = useTabs();
@@ -39,7 +40,7 @@ export default function PinnedTabs() {
             </Menus.Item>
           ))
         ) : (
-          <p className={styles.empty}>No pinned tabs</p>
+          <Empty>No pinned Tabs</Empty>
         )}
       </Menus.Content>
     </>

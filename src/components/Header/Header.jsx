@@ -58,7 +58,7 @@ export default function Header() {
         <Menus>
           <PinnedTabs />
 
-          <Tabs tabsRef={tabsRef} visibleTabs={visibleTabs} />
+          <Tabs tabsRef={tabsRef} />
 
           <DropDown dropdownTabs={dropdownTabs} />
         </Menus>
