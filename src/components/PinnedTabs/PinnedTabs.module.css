@@ -14,3 +14,12 @@
   background-color: var(--color-white-100);
   color: var(--color-black);
 }
+
+.empty {
+  padding: 0 15px;
+  font-size: 14px;
+  line-height: 115%;
+  font-weight: 500;
+  cursor: default;
+  color: var(--color-black);
+}

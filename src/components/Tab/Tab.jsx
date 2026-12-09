@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import styles from "./Tab.module.css";
 
+// onContextMenu provides from Menus.Toggle
 export default function Tab({ tab, onContextMenu }) {
   const Icon = tab.icon;
 

@@ -25,9 +25,20 @@ function Trigger({ children, name }) {
   const handleOpenMenu = (e) => {
     e.preventDefault();
 
-    const currentX = e.clientX;
-    const currentY = e.clientY;
-    const positionIsChanged = position.x !== currentX || position.y !== currentY;
+    let currentX;
+    let currentY;
+
+    if (name === "pinnedTabs") {
+      const rect = e.currentTarget.getBoundingClientRect();
+
+      currentX = rect.left;
+      currentY = rect.bottom;
+    } else {
+      currentX = e.clientX;
+      currentY = e.clientY;
+    }
+
+    const positionIsChanged = (name !== "pinnedTabs" && position.x !== currentX) || position.y !== currentY;
 
     isOpenName === "" || isOpenName !== name || positionIsChanged ? open(name) : close();
 
@@ -37,7 +48,9 @@ function Trigger({ children, name }) {
     });
   };
 
-  return cloneElement(children, { onContextMenu: handleOpenMenu });
+  return cloneElement(children, {
+    [name === "pinnedTabs" ? "onClick" : "onContextMenu"]: handleOpenMenu,
+  });
 }
 
 function Content({ children, name }) {
@@ -50,7 +63,7 @@ function Content({ children, name }) {
     <ul
       ref={ref}
       className={styles.content}
-      style={{ top: `${position.y}px`, left: `${position.x}px` }}
+      style={{ top: `${name === "pinnedTabs" ? position.y + 10 : position.y}px`, left: `${position.x}px` }}
       onClick={close}
     >
       {children}

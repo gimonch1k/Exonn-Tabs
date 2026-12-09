@@ -1,0 +1,19 @@
+.link {
+  display: flex;
+  align-items: center;
+  column-gap: 10px;
+  text-decoration: none;
+  padding: 0 15px;
+  color: var(--color-black);
+}
+
+.link:hover {
+  background-color: var(--color-white-100);
+}
+
+.text {
+  font-size: 14px;
+  color: var(--color-black);
+  line-height: 115%;
+  font-weight: 500;
+}
