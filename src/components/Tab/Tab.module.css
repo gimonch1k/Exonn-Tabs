@@ -1,5 +1,6 @@
 .tab {
   list-style-type: none;
+  flex-shrink: 0;
 }
 
 .icon {

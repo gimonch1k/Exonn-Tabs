@@ -24,11 +24,14 @@ export function useTabsOverflow(tabsRef, tabs) {
       const newVisibleTabs = [];
       const newDropdownTabs = [];
 
+      let isOverflow = false;
+
       tabsInfo.forEach((tab) => {
-        if (usedWidth + tab.width <= availableWidth) {
+        if (!isOverflow && usedWidth + tab.width <= availableWidth) {
           newVisibleTabs.push(tab);
           usedWidth += tab.width;
         } else {
+          isOverflow = true;
           newDropdownTabs.push(tab);
         }
       });

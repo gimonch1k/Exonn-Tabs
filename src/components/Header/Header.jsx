@@ -16,7 +16,7 @@ export default function Header() {
   const [overflow, setOverflow] = useState(0);
 
   const { tabs } = useTabs();
-  const { dropdownTabs } = useTabsOverflow(tabsRef, tabs);
+  const { dropdownTabs, visibleTabs } = useTabsOverflow(tabsRef, tabs);
 
   useEffect(() => {
     const tabs = tabsRef.current;
@@ -58,7 +58,7 @@ export default function Header() {
         <Menus>
           <PinnedTabs />
 
-          <Tabs tabsRef={tabsRef} />
+          <Tabs tabsRef={tabsRef} visibleTabs={visibleTabs} />
 
           <DropDown dropdownTabs={dropdownTabs} />
         </Menus>
