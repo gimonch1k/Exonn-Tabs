@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useTabsOverflow(tabsRef) {
+export function useTabsOverflow(tabsRef, tabs) {
   const [visibleTabs, setVisibleTabs] = useState([]);
   const [dropdownTabs, setDropdownTabs] = useState([]);
 
@@ -8,13 +8,16 @@ export default function useTabsOverflow(tabsRef) {
     const tabsContainer = tabsRef.current;
 
     const observer = new ResizeObserver(() => {
-      const tabs = tabsContainer.querySelectorAll("[data-tab-id]");
       const availableWidth = tabsContainer.clientWidth;
 
-      const tabsInfo = Array.from(tabs).map((tab) => ({
-        id: tab.dataset.tabId,
-        width: tab.getBoundingClientRect().width,
-      }));
+      const tabsInfo = Array.from(tabsContainer.querySelectorAll("[data-tab-id]")).map((element) => {
+        const tab = tabs.find((tab) => String(tab.id) === element.dataset.tabId);
+
+        return {
+          ...tab,
+          width: element.getBoundingClientRect().width,
+        };
+      });
 
       let usedWidth = 0;
 
@@ -37,7 +40,7 @@ export default function useTabsOverflow(tabsRef) {
     observer.observe(tabsContainer);
 
     return () => observer.disconnect();
-  }, [tabsRef]);
+  }, [tabsRef, tabs]);
 
   return { visibleTabs, dropdownTabs };
 }

@@ -1,4 +1,4 @@
-import { cloneElement, createContext, useContext, useState } from "react";
+import { cloneElement, createContext, useContext, useLayoutEffect, useState } from "react";
 
 import styles from "./Menus.module.css";
 import { createPortal } from "react-dom";
@@ -33,6 +33,11 @@ function Trigger({ children, name }) {
 
       currentX = rect.left;
       currentY = rect.bottom;
+    } else if (name === "dropdown") {
+      const rect = e.currentTarget.getBoundingClientRect();
+
+      currentX = rect.right;
+      currentY = rect.bottom;
     } else {
       currentX = e.clientX;
       currentY = e.clientY;
@@ -49,7 +54,7 @@ function Trigger({ children, name }) {
   };
 
   return cloneElement(children, {
-    [name === "pinnedTabs" ? "onClick" : "onContextMenu"]: handleOpenMenu,
+    [name === "pinnedTabs" || name === "dropdown" ? "onClick" : "onContextMenu"]: handleOpenMenu,
   });
 }
 
@@ -57,13 +62,24 @@ function Content({ children, name }) {
   const { isOpenName, close, position } = useContext(MenusContext);
   const ref = useOutsideClick(close);
 
+  const [contentWidth, setContentWidth] = useState(0);
+
+  useLayoutEffect(() => {
+    if (ref.current) {
+      setContentWidth(ref.current.offsetWidth);
+    }
+  }, [isOpenName, ref]);
+
   if (name !== isOpenName) return;
 
   return createPortal(
     <ul
       ref={ref}
       className={styles.content}
-      style={{ top: `${name === "pinnedTabs" ? position.y + 10 : position.y}px`, left: `${position.x}px` }}
+      style={{
+        top: `${name === "pinnedTabs" ? position.y + 10 : position.y}px`,
+        left: `${name === "dropdown" ? position.x - contentWidth : position.x}px`,
+      }}
       onClick={close}
     >
       {children}

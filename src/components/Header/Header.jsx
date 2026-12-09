@@ -3,17 +3,20 @@ import { useEffect, useRef, useState } from "react";
 import DropDown from "../DropDown/DropDown";
 import PinnedTabs from "../PinnedTabs/PinnedTabs";
 import Tabs from "../Tabs/Tabs";
+import Menus from "../Menus/Menus";
+
+import { useTabsOverflow } from "../../hooks/useTabsOverflow";
+import { useTabs } from "../../contexts/TabsContext";
 
 import styles from "./Header.module.css";
-import Menus from "../Menus/Menus";
-import useTabsOverflow from "../../hooks/useTabsOverflow";
 
 export default function Header() {
   const tabsRef = useRef(null);
   const scrollBarRef = useRef(null);
   const [overflow, setOverflow] = useState(0);
 
-  const { dropdownTabs } = useTabsOverflow(tabsRef);
+  const { tabs } = useTabs();
+  const { dropdownTabs } = useTabsOverflow(tabsRef, tabs);
 
   useEffect(() => {
     const tabs = tabsRef.current;
@@ -57,7 +60,7 @@ export default function Header() {
 
           <Tabs tabsRef={tabsRef} />
 
-          <DropDown />
+          <DropDown dropdownTabs={dropdownTabs} />
         </Menus>
       </header>
 
