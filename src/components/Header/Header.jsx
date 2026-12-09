@@ -16,7 +16,7 @@ export default function Header() {
   const [overflow, setOverflow] = useState(0);
 
   const { tabs } = useTabs();
-  const { dropdownTabs, visibleTabs } = useTabsOverflow(tabsRef, tabs);
+  const { dropdownTabs } = useTabsOverflow(tabsRef, tabs);
 
   useEffect(() => {
     const tabs = tabsRef.current;

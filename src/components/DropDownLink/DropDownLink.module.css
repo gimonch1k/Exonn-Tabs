@@ -4,6 +4,8 @@
   column-gap: 10px;
   text-decoration: none;
   padding: 15px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--color-white-300);
   background-color: var(--color-white);
   transition: background-color var(--transition);

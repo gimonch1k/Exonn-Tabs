@@ -22,6 +22,8 @@ export default function Menus({ children }) {
 function Trigger({ children, name }) {
   const { isOpenName, open, close, position, setPosition } = useContext(MenusContext);
 
+  const isToggleTrigger = name === "pinnedTabs" || name === "dropdown";
+
   const handleOpenMenu = (e) => {
     e.preventDefault();
 
@@ -43,24 +45,31 @@ function Trigger({ children, name }) {
       currentY = e.clientY;
     }
 
-    const positionIsChanged = (name !== "pinnedTabs" && position.x !== currentX) || position.y !== currentY;
+    const isSameMenuOpen = isOpenName === name;
+    const positionIsChanged = position.x !== currentX || position.y !== currentY;
 
-    isOpenName === "" || isOpenName !== name || positionIsChanged ? open(name) : close();
+    if (isSameMenuOpen && (isToggleTrigger || !positionIsChanged)) {
+      close();
+      return;
+    }
 
-    setPosition({
-      x: currentX,
-      y: currentY,
-    });
+    setPosition({ x: currentX, y: currentY });
+    open(name);
   };
 
   return cloneElement(children, {
-    [name === "pinnedTabs" || name === "dropdown" ? "onClick" : "onContextMenu"]: handleOpenMenu,
+    "data-menu-trigger": "",
+    [isToggleTrigger ? "onClick" : "onContextMenu"]: handleOpenMenu,
   });
 }
 
 function Content({ children, name }) {
   const { isOpenName, close, position } = useContext(MenusContext);
-  const ref = useOutsideClick(close);
+
+  const ref = useOutsideClick((e) => {
+    if (e.target.closest("[data-menu-trigger]")) return;
+    close();
+  });
 
   const [contentWidth, setContentWidth] = useState(0);
 
