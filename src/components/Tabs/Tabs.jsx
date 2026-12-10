@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-import Tab from "../Tab/Tab";
+import SortableTab from "../TabSortable/TabSortable";
 import Menus from "../Menus/Menus";
 import ButtonPin from "../ButtonPin/ButtonPin";
 
@@ -15,10 +15,10 @@ export default function Tabs({ tabsRef }) {
 
   return (
     <ul ref={tabsRef} className={styles.tabs}>
-      {sortedTabs.map((tab) => (
+      {sortedTabs.map((tab, i) => (
         <Fragment key={tab.id}>
           <Menus.Trigger name={tab.id.toString()}>
-            <Tab tab={tab} />
+            <SortableTab tab={tab} index={i} />
           </Menus.Trigger>
 
           <Menus.Content name={tab.id.toString()}>

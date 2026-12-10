@@ -22,6 +22,20 @@ const reducer = (state, action) => {
       return { ...state, tabs: tabsUnpin };
     }
 
+    case "tabs/reorder": {
+      const { oldIndex, newIndex } = action.payload;
+
+      const reorderedTabs = [...state.tabs].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+      const [movedTab] = reorderedTabs.splice(oldIndex, 1);
+      reorderedTabs.splice(newIndex, 0, movedTab);
+
+      return {
+        ...state,
+        tabs: reorderedTabs,
+      };
+    }
+
     default:
       return state;
   }
