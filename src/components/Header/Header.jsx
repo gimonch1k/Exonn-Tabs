@@ -22,26 +22,32 @@ export default function Header() {
     const tabs = tabsRef.current;
     const scrollBar = scrollBarRef.current;
 
-    function syncTabs() {
-      scrollBar.scrollLeft = tabs.scrollLeft;
-    }
+    // кто сейчас «ведущий»: эхо от второго элемента игнорируем
+    let source = null;
+    let timer;
 
-    function syncScrollBar() {
-      tabs.scrollLeft = scrollBar.scrollLeft;
-    }
+    const link = (from, to, name) => () => {
+      if (source && source !== name) return;
+      source = name;
+      to.scrollLeft = from.scrollLeft;
+      clearTimeout(timer);
+      timer = setTimeout(() => (source = null), 100);
+    };
 
-    function measure() {
-      setOverflow(tabs.scrollWidth - tabs.clientWidth);
-    }
+    const syncTabs = link(tabs, scrollBar, "tabs");
+    const syncScrollBar = link(scrollBar, tabs, "bar");
+
+    const measure = () => setOverflow(tabs.scrollWidth - tabs.clientWidth);
 
     const observer = new ResizeObserver(measure);
     observer.observe(tabs);
     Array.from(tabs.children).forEach((child) => observer.observe(child));
 
-    tabs.addEventListener("scroll", syncTabs);
-    scrollBar.addEventListener("scroll", syncScrollBar);
+    tabs.addEventListener("scroll", syncTabs, { passive: true });
+    scrollBar.addEventListener("scroll", syncScrollBar, { passive: true });
 
     return () => {
+      clearTimeout(timer);
       observer.disconnect();
       tabs.removeEventListener("scroll", syncTabs);
       scrollBar.removeEventListener("scroll", syncScrollBar);
