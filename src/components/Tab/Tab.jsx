@@ -13,9 +13,12 @@ export default function Tab({ tab, onContextMenu, sortableRef, isDragging, handl
       }}
       className={styles.tab}
       data-tab-id={tab.id}
-      style={{ opacity: isDragging ? 0.5 : 1 }}
     >
-      <NavLink to={tab.url} className={styles.link} onContextMenu={(e) => onContextMenu(e)}>
+      <NavLink
+        to={tab.url}
+        className={`${styles.link} ${isDragging ? styles.dragging : ""}`}
+        onContextMenu={(e) => onContextMenu(e)}
+      >
         <Icon className={styles.icon} />
         <div>{tab.title}</div>
       </NavLink>
